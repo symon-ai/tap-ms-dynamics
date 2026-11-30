@@ -146,8 +146,10 @@ class DynamicsClient:
                 })
 
             if response.status_code != 200:
-                raise DynamicsException(
-                    'Non-200 response fetching Dynamics access token')
+                raise SymonException(
+                    'Authentication failed. Check the OAuth settings of the connection and try again.',
+                    'dynamics.OAuthTokenRequestFailed',
+                    {'status_code': response.status_code, 'original_error': response.text})
 
             data = response.json()
 
